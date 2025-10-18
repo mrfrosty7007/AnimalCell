@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellVista - Resources</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        .resource-card {
+            transition: all 0.3s ease;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-900 text-white min-h-screen">
+    <header class="py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-pink-400">
+                CellVista
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="hover:text-yellow-300 transition">Home</a>
+                <a href="index.html#cell-container" class="hover:text-yellow-300 transition">Explore</a>
+                <a href="resources.html" class="text-yellow-300 transition">Resources</a>
+                <a href="about.html" class="hover:text-yellow-300 transition">About</a>
+</nav>
+            <button class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <section class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Educational Resources</h2>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+                Download our comprehensive materials to enhance your learning experience
+            </p>
+        </section>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 resource-card">
+                <div class="mb-4">
+                    <h3 class="text-xl font-bold">Cell Biology PPT</h3>
+                </div>
+<p class="text-gray-300 mb-4">Comprehensive PowerPoint presentation covering all major organelles and their functions.</p>
+                <a href="/path/to/your-presentation.pptx" download="CellVista_Presentation.pptx" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg inline-flex items-center">
+                    <i data-feather="download" class="mr-2"></i>
+                    Open PPT (25MB)
+</a>
+            </div>
+
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 resource-card">
+                <div class="flex items-center mb-4">
+                    <div class="bg-blue-600 p-3 rounded-lg mr-4">
+                        <i data-feather="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Study Guide</h3>
+                </div>
+                <p class="text-gray-300 mb-4">Printable PDF study guide with key concepts, diagrams, and review questions.</p>
+                <a href="#" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg inline-flex items-center">
+                    <i data-feather="download" class="mr-2"></i>
+                    Download PDF (8MB)
+                </a>
+            </div>
+
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 resource-card">
+                <div class="flex items-center mb-4">
+                    <div class="bg-green-600 p-3 rounded-lg mr-4">
+                        <i data-feather="film" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Video Library</h3>
+                </div>
+                <p class="text-gray-300 mb-4">Watch our 3D animation showing the structure and functions of animal cell organelles.</p>
+                <button onclick="showVideoModal()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg inline-flex items-center">
+                    <i data-feather="play" class="mr-2"></i>
+                    Watch Animation
+                </button>
+</div>
+        </div>
+    </main>
+
+    <footer class="py-8 px-4 border-t border-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 mb-4 md:mb-0">© 2023 CellVista - Exploring the Microscopic World</p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="twitter"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="facebook"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <!-- Video Modal -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80">
+        <div class="relative w-full max-w-4xl mx-4">
+            <button id="closeModal" class="absolute -top-10 right-0 text-white hover:text-yellow-300 transition">
+                <i data-feather="x"></i>
+            </button>
+            <video controls class="w-full rounded-lg">
+                <source src="https://huggingface.co/spaces/fopwhite444/undefined/resolve/main/videos/WhatsApp%20Video%202025-10-18%20at%2014.35.59_bd34ff78.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        // Video modal functionality
+        const videoModal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        function showVideoModal() {
+            videoModal.classList.remove('hidden');
+            const video = videoModal.querySelector('video');
+            video.currentTime = 0;
+            video.play();
+        }
+        
+        function hideVideoModal() {
+            videoModal.classList.add('hidden');
+            const video = videoModal.querySelector('video');
+            video.pause();
+        }
+        
+        closeModal.addEventListener('click', hideVideoModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) hideVideoModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Animal Cell Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <style>
+        .cell-part {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .cell-part:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));
+        }
+        #cell-container {
+            perspective: 1000px;
+        }
+        .info-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .organelle-highlight {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-900 to-purple-900 text-white min-h-screen">
+    <div id="vanta-bg" class="fixed inset-0 -z-10"></div>
+    
+    <header class="py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-yellow-300 to-pink-400">
+                CellVista
+            </h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-yellow-300 transition">Home</a>
+                <a href="index.html#cell-container" class="hover:text-yellow-300 transition">Explore</a>
+                <a href="resources.html" class="hover:text-yellow-300 transition">Resources</a>
+                <a href="about.html" class="hover:text-yellow-300 transition">About</a>
+</nav>
+            <button class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12">
+        <section class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">Journey Inside an Animal Cell</h2>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+                Explore the microscopic world in stunning 3D. Click on organelles to discover their functions!
+            </p>
+        </section>
+
+        <div class="grid lg:grid-cols-3 gap-8 items-center">
+            <div class="lg:col-span-2">
+                <div id="cell-container" class="relative h-96 sm:h-[500px] w-full rounded-2xl overflow-hidden">
+                    <canvas id="cell-canvas" class="absolute inset-0 w-full h-full"></canvas>
+                    <div id="nucleus-tooltip" class="absolute top-1/4 left-1/2 transform -translate-x-1/2 -translate-y-1/2 info-card px-4 py-2 rounded-lg hidden">
+                        <h3 class="font-bold">Nucleus</h3>
+                        <p class="text-sm">Control center of the cell</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 info-card">
+                <h3 class="text-2xl font-bold mb-4 border-b border-purple-500 pb-2">Cell Information</h3>
+                <div id="info-content">
+                    <p class="mb-4">Click on any organelle to learn about its structure and function.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="cell-btn bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg" data-target="nucleus">
+                            Nucleus
+                        </button>
+                        <button class="cell-btn bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg" data-target="mitochondria">
+                            Mitochondria
+                        </button>
+                        <button class="cell-btn bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg" data-target="lysosome">
+                            Lysosome
+                        </button>
+                        <button class="cell-btn bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded-lg" data-target="golgi">
+                            Golgi Body
+                        </button>
+                        <button class="cell-btn bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg" data-target="er">
+                            Endoplasmic Reticulum
+                        </button>
+                        <button class="cell-btn bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-lg" data-target="ribosome">
+                            Ribosome
+                        </button>
+                        <button class="cell-btn bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg" data-target="cytosol">
+                            Cytoplasm
+                        </button>
+                        <button class="cell-btn bg-teal-600 hover:bg-teal-700 px-4 py-2 rounded-lg" data-target="cytoskeleton">
+                            Cytoskeleton
+                        </button>
+                        <button class="cell-btn bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded-lg" data-target="vesicles">
+                            Vesicles
+                        </button>
+                        <button class="cell-btn bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded-lg" data-target="membrane">
+                            Cell Membrane
+                        </button>
+                    </div>
+</div>
+            </div>
+        </div>
+
+        <section class="mt-16 grid md:grid-cols-2 gap-8">
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 info-card">
+                <h3 class="text-2xl font-bold mb-4">Did You Know?</h3>
+                <p class="mb-4">Mitochondria are called the "powerhouses" of the cell because they generate most of the cell's supply of ATP, used as a source of chemical energy.</p>
+                        <button onclick="showVideoModal()" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg flex items-center">
+                            <i data-feather="play" class="mr-2"></i>
+                            Watch Animation
+                        </button>
+</div>
+            <div class="bg-gray-900 bg-opacity-60 rounded-xl p-6 info-card">
+                <h3 class="text-2xl font-bold mb-4">Cell Facts</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i data-feather="check-circle" class="text-green-400 mr-2 mt-1"></i>
+                        <span>The average animal cell is about 10-30 micrometers in diameter.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="check-circle" class="text-green-400 mr-2 mt-1"></i>
+                        <span>There are over 200 different types of cells in the human body.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="check-circle" class="text-green-400 mr-2 mt-1"></i>
+                        <span>Your body produces about 300 billion new cells every day.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-8 px-4 border-t border-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 mb-4 md:mb-0">© 2023 CellVista - Exploring the Microscopic World</p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="twitter"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="facebook"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i data-feather="github"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+        <!-- Video Modal -->
+        <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black bg-opacity-80">
+            <div class="relative w-full max-w-4xl mx-4">
+                <button id="closeModal" class="absolute -top-10 right-0 text-white hover:text-yellow-300 transition">
+                    <i data-feather="x"></i>
+                </button>
+                <video controls class="w-full rounded-lg">
+                    <source src="https://huggingface.co/spaces/fopwhite444/undefined/resolve/main/videos/WhatsApp%20Video%202025-10-18%20at%2014.35.59_bd34ff78.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+        <script>
+        // Video modal functionality
+        const videoModal = document.getElementById('videoModal');
+        const closeModal = document.getElementById('closeModal');
+        
+        function showVideoModal() {
+            videoModal.classList.remove('hidden');
+            const video = videoModal.querySelector('video');
+            video.currentTime = 0;
+            video.play();
+        }
+        
+        function hideVideoModal() {
+            videoModal.classList.add('hidden');
+            const video = videoModal.querySelector('video');
+            video.pause();
+        }
+        
+        closeModal.addEventListener('click', hideVideoModal);
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) hideVideoModal();
+        });
+        
+        // Initialize Three.js scene
+const cellContainer = document.getElementById('cell-container');
+        const canvas = document.getElementById('cell-canvas');
+        
+        // Set up Three.js scene (simplified for example)
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, cellContainer.clientWidth / cellContainer.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        
+        renderer.setSize(cellContainer.clientWidth, cellContainer.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        
+        // Camera position
+        camera.position.z = 5;
+        
+        // Add lights
+        const ambientLight = new THREE.AmbientLight(0x404040);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(1, 1, 1);
+        scene.add(directionalLight);
+        
+        // Create cell membrane (simplified)
+        const cellGeometry = new THREE.SphereGeometry(2, 32, 32);
+        const cellMaterial = new THREE.MeshPhongMaterial({
+            color: 0x3498db,
+            transparent: true,
+            opacity: 0.3,
+            wireframe: true
+        });
+        const cell = new THREE.Mesh(cellGeometry, cellMaterial);
+        scene.add(cell);
+        
+        // Create nucleus
+        const nucleusGeometry = new THREE.SphereGeometry(0.7, 32, 32);
+        const nucleusMaterial = new THREE.MeshPhongMaterial({
+            color: 0xe74c3c,
+            shininess: 100
+        });
+        const nucleus = new THREE.Mesh(nucleusGeometry, nucleusMaterial);
+        nucleus.position.set(0, 0, 0);
+        scene.add(nucleus);
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            cell.rotation.x += 0.002;
+            cell.rotation.y += 0.003;
+            
+            nucleus.rotation.x += 0.005;
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = cellContainer.clientWidth / cellContainer.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(cellContainer.clientWidth, cellContainer.clientHeight);
+        });
+        
+        // Initialize Vanta.js background
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3a0ca3,
+            backgroundColor: 0x0,
+            size: 1.20
+        });
+        
+        // Organelle information
+        const organelleInfo = {
+            nucleus: {
+                title: "Nucleus",
+                description: "The control center of the cell that contains DNA and directs cellular activities like growth and reproduction."
+            },
+            mitochondria: {
+                title: "Mitochondria",
+                description: "Powerhouse of the cell that generates ATP through cellular respiration. Contains its own DNA."
+            },
+            lysosome: {
+                title: "Lysosome",
+                description: "Contains digestive enzymes that break down waste materials and cellular debris."
+            },
+            golgi: {
+                title: "Golgi Apparatus",
+                description: "Processes and packages proteins and lipids for transport to their destinations."
+            },
+            er: {
+                title: "Endoplasmic Reticulum",
+                description: "Network of membranes that synthesizes proteins (rough ER) and lipids (smooth ER)."
+            },
+            ribosome: {
+                title: "Ribosome",
+                description: "Small structures that synthesize proteins by translating messenger RNA."
+            },
+            cytosol: {
+                title: "Cytoplasm",
+                description: "Jelly-like substance that fills the cell, containing all organelles and cellular components."
+            },
+            cytoskeleton: {
+                title: "Cytoskeleton",
+                description: "Network of protein filaments that maintains cell shape and enables cell movement."
+            },
+            vesicles: {
+                title: "Vesicles",
+                description: "Small membrane-bound sacs that transport materials within the cell."
+            },
+            membrane: {
+                title: "Cell Membrane",
+                description: "Phospholipid bilayer that regulates what enters and exits the cell and provides protection."
+            }
+};
+        
+        // Handle cell part clicks
+        document.querySelectorAll('.cell-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.target;
+                const info = organelleInfo[target];
+                
+                document.getElementById('info-content').innerHTML = `
+                    <h3 class="text-xl font-bold mb-2">${info.title}</h3>
+                    <p class="mb-4">${info.description}</p>
+                    <button onclick="showVideoModal()" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg flex items-center">
+                        <i data-feather="play" class="mr-2"></i>
+                        Watch ${info.title} Animation
+                    </button>
+`;
+                
+                feather.replace();
+            });
+        });
+        // Initialize feather icons
+        feather.replace();
+        
+        // Reinitialize feather icons after dynamic content changes
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
